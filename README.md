@@ -32,6 +32,10 @@ Read GI before GRIS if you want a concrete example of moving a sample between pi
 | [GRIS and ReSTIR PT](https://research.nvidia.com/labs/rtr/publication/lin2022generalized/) · Lin et al., 2022 | How do we weight a path when we cannot evaluate its sampling density? | [GRIS](https://thelogarhythm.github.io/restir-lab/#paper=gris2022) |
 | [Conditional RIS](https://research.nvidia.com/labs/rtr/publication/kettunen2023conditional/) · Kettunen et al., 2023 | Which part of a path can stay fixed while the rest is resampled? | [Conditional RIS](https://thelogarhythm.github.io/restir-lab/#paper=conditional2023) |
 
+**Reading guides** · [DI](notes/restir-di.md) → [GI](notes/restir-gi.md) → [GRIS](notes/gris.md) → [ReSTIR PT](notes/restir-pt.md) → [Conditional RIS](notes/conditional-ris.md)
+
+[Compare DI, GI and PT in one room](comparisons/di-vs-gi-vs-pt.md) to see which parts of a path each method can reuse.
+
 ## Research directions
 
 | If you're asking… | Browse | Start with |

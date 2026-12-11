@@ -37,4 +37,4 @@ Compare the [paper video](https://research.nvidia.com/labs/rtr/publication/bitte
 
 **Check your understanding.** Could the same lamp be chosen at both pixels and produce different radiance? Which stored value tells you how many candidates were considered? Why does that count tell you little about how many independent samples remain?
 
-[Next: ReSTIR GI in Explorer](https://thelogarhythm.github.io/restir-lab/#paper=restir_gi2021)
+[Next: ReSTIR GI](restir-gi.md) · [Compare DI, GI and PT](../comparisons/di-vs-gi-vs-pt.md)
