@@ -1,149 +1,33 @@
-# Before Reading ReSTIR Papers
+# Before reading ReSTIR papers
 
-This page lists the rendering ideas that make ReSTIR papers much easier to
-read. You do not need to master every topic first. Aim for enough intuition to
-understand what problem ReSTIR is trying to solve.
+[Home](../README.md) · [Next: Resampling and reservoirs](foundations.md) · [DI in Explorer](https://thelogarhythm.github.io/restir-lab/#paper=restir_di2020)
 
-## What To Learn
+Imagine a room lit by one small ceiling panel. A ray sent in a random direction from the floor rarely hits it. Most estimates come back dark. The occasional hit has to carry a lot of energy. That is one reason a low-sample render looks noisy.
 
-### [The Rendering Equation](https://dl.acm.org/doi/10.1145/15886.15902)
+## What does a pixel estimate?
 
-Recommended resources:
+At a surface, outgoing radiance includes emitted light and reflected incoming light. Each incoming direction contributes according to the incident radiance, the material's bidirectional scattering distribution function (BSDF) and a cosine factor. The [light transport equation in PBRT](https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation) explains the terms. [Kajiya's paper](https://dl.acm.org/doi/10.1145/15886.15902) gives the original formulation.
 
-- [PBRT v4: The Light Transport Equation](https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation)
-  - Best serious introduction before reading the original paper.
-- [The Rendering Equation](https://dl.acm.org/doi/10.1145/15886.15902)
-  - Original classic paper; read after a modern explanation.
+[Monte Carlo integration](https://pbr-book.org/4ed/Monte_Carlo_Integration) estimates that integral by averaging random contributions. If a renderer draws a direction more often, each such draw must carry proportionally less weight. For continuous samples, the probability density function (PDF) tells you how to make that correction.
 
-The rendering equation describes outgoing light at a surface as emitted light
-plus reflected incoming light from many directions. In practice, it explains why
-rendering is an integration problem: a pixel depends on many possible light
-directions and paths.
+## How do we find the panel?
 
-Why it matters for ReSTIR: ReSTIR improves how we choose and reuse samples for
-this integral. Without the rendering equation, the reservoir can feel detached
-from the image it estimates.
+- **Sample the BSDF.** Follow a direction favored by the floor material. This is useful for a polished floor whose reflection is concentrated in a narrow lobe. [Importance sampling](https://youtu.be/C3p2wI4RAi8) explains why.
+- **Sample the light.** Pick a point on the panel and test whether the floor can see it. Path tracers call this [next-event estimation](https://youtu.be/FU1dbi827LY). On a matte floor it often helps more than waiting for a random bounce to hit the light.
+- **Combine both.** [Multiple importance sampling](https://youtu.be/2S6imDIiFTM) (MIS) weights these estimates to avoid counting the same lighting twice. Convert densities to a common measure before comparing them. [Continuous MIS](https://youtu.be/dxFSwplfdpk) is an optional extension.
 
-### Monte Carlo Integration
+Now replace the panel with thousands of small lamps. Even a direct light sampler has a choice to make. Which lamp deserves a shadow ray?
 
-Recommended resources:
+## What can we reuse next frame?
 
-- [PBRT v4: Monte Carlo Integration](https://pbr-book.org/4ed/Monte_Carlo_Integration)
-  - Best serious rendering reference.
+A renderer can use motion vectors to find where today's surface point appeared in the previous frame. This lookup is **temporal reprojection**. Comparing depths and normals helps decide whether to trust the result. If a door opens and exposes a wall, that wall may have no valid history at all.
 
-Monte Carlo integration estimates a difficult integral with random samples.
-Rendering uses it because the full set of light paths is too large to evaluate
-directly.
+[Temporal AA and the Quest for the Holy Trail](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/) and this [TAA video](https://youtu.be/WG8w9Yg5B3g) illustrate the failure modes. In ReSTIR DI, the history offers a light sample to try again. The renderer still has to decide how much that light contributes now.
 
-Why it matters for ReSTIR: ReSTIR is a sampling algorithm. It does not remove
-Monte Carlo estimation; it tries to make each sample more useful.
+## Where to start
 
-### Importance Sampling And PDFs
+- For a visual introduction, watch [how ray tracing works](https://youtu.be/gsZiJeaMO48).
+- To trace your first paths, try [Ray Tracing in One Weekend](https://raytracing.github.io/) or [Scratchapixel's path tracing example](https://www.scratchapixel.com/lessons/3d-basic-rendering/global-illumination-path-tracing/global-illumination-path-tracing-practical-implementation.html).
+- For the math, compare [Scratchapixel's integration example](https://www.scratchapixel.com/lessons/mathematics-physics-for-computer-graphics/monte-carlo-methods-in-practice/monte-carlo-integration.html) with [PBRT](https://pbr-book.org/).
 
-Recommended resources:
-
-- [Importance Sampling](https://youtu.be/C3p2wI4RAi8)
-  - Introductory video for the core intuition.
-
-Importance sampling chooses samples from distributions that are likely to
-contribute more to the result. A probability density function, or PDF, describes
-how likely a sample is under a sampling strategy.
-
-Why it matters for ReSTIR: ReSTIR compares and combines candidates using weights.
-Those weights only make sense if you understand that estimators compensate for
-how samples were generated.
-
-### Multiple Importance Sampling
-
-Recommended resources:
-
-- [Multiple Importance Sampling](https://youtu.be/2S6imDIiFTM)
-  - Focused video introduction to MIS.
-- [Continuous Multiple Importance Sampling](https://youtu.be/dxFSwplfdpk)
-  - SIGGRAPH 2020 presentation for a more advanced variant.
-
-Multiple importance sampling, or MIS, combines samples from different strategies
-while reducing variance. In rendering, common strategies include sampling a
-light source or sampling a BSDF direction.
-
-Why it matters for ReSTIR: ReSTIR often mixes candidates from different pixels,
-frames, or domains. MIS intuition helps explain why weighting and balance matter.
-
-### Path Tracing And Next-Event Estimation
-
-Recommended resources:
-
-- [Next Event Estimation](https://youtu.be/FU1dbi827LY)
-  - Focused video explanation of explicit light sampling.
-
-Path tracing estimates light transport by tracing random paths through the
-scene. Next-event estimation directly samples light sources at a surface point,
-which is especially important for direct lighting.
-
-Why it matters for ReSTIR: ReSTIR DI starts from direct-lighting samples, while
-ReSTIR GI and ReSTIR PT extend the idea to paths and indirect lighting.
-
-### Temporal Reprojection
-
-Recommended resources:
-
-- [Temporal AA and the Quest for the Holy Trail](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/)
-  - Practical written explanation of temporal accumulation and history issues.
-- [Tech Focus: TAA - Blessing Or Curse? Temporal Anti-Aliasing Deep Dive](https://youtu.be/WG8w9Yg5B3g)
-  - Visual overview of temporal anti-aliasing tradeoffs and artifacts.
-
-Temporal reprojection maps information from a previous frame to the current
-frame using motion, depth, and surface information. It is widely used in
-real-time rendering to reuse work over time.
-
-Why it matters for ReSTIR: Temporal reuse is one of ReSTIR's central strengths.
-The algorithm can reuse candidate samples from earlier frames when they are
-still valid for the current frame.
-
-### Real-Time Ray Tracing Constraints
-
-Real-time rendering has tight frame budgets, limited rays per pixel, and GPU
-memory constraints. Algorithms must be parallel, stable under motion, and cheap
-enough to run every frame.
-
-Why it matters for ReSTIR: ReSTIR is designed for situations where tracing many
-independent samples per pixel is too expensive.
-
-## Study Checkpoints
-
-You are ready to start the original ReSTIR paper when you can explain:
-
-- why rendering is usually estimated with random samples,
-- why sample PDFs appear in estimators,
-- why direct light sampling can be noisy with many lights,
-- what it means to reuse data from a previous frame,
-- why real-time rendering cares about getting more value from fewer rays.
-
-## Starter Resources
-
-- [How Ray Tracing (Modern CGI) Works And How To Do It 600x Faster](https://youtu.be/gsZiJeaMO48?si=XdMNVhKHoliSgz7w)
-  - Friendly visual introduction to ray tracing and why ReSTIR is useful.
-- [Ray Tracing in One Weekend](https://raytracing.github.io/)
-  - Practical first exposure to ray tracing and path tracing.
-- [Physically Based Rendering: From Theory to Implementation](https://pbr-book.org/)
-  - Deeper reference for rendering theory, Monte Carlo integration, sampling,
-    and light transport.
-- [Scratchapixel: Monte Carlo Methods in Practice](https://www.scratchapixel.com/lessons/mathematics-physics-for-computer-graphics/monte-carlo-methods-in-practice/monte-carlo-integration.html)
-  - Beginner-friendly explanation of Monte Carlo integration.
-- [Scratchapixel: Global Illumination and Path Tracing](https://www.scratchapixel.com/lessons/3d-basic-rendering/global-illumination-path-tracing/global-illumination-path-tracing-practical-implementation.html)
-  - Practical introduction to path tracing and rendering-equation intuition.
-
-## Add Your Notes
-
-Use this section to collect resources, questions, and short explanations as you
-study. Good additions include one-sentence takeaways, links to chapters, and
-small examples that clarify a concept.
-
-Suggested format:
-
-```md
-- [Resource title](link)
-  - Topic:
-  - Why it helped:
-  - ReSTIR connection:
-```
+**Check your intuition.** Suppose the lamp moved but the floor stayed still. What can reprojection recover? Which lighting calculation must you revisit? Keep that distinction in mind when you [build a reservoir](foundations.md).

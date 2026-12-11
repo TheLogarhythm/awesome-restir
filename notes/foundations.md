@@ -1,130 +1,49 @@
-# ReSTIR Foundations
+# Resampling and reservoirs
 
-This page covers the concepts that sit directly underneath ReSTIR. It assumes
-basic path tracing intuition, but it avoids heavy derivations. The goal is to
-know what each term is doing before reading the papers.
+[Home](../README.md) · [Prerequisites](before-restir.md) · [RIS in Explorer](https://thelogarhythm.github.io/restir-lab/#paper=ris2005)
 
-## Core Ideas
+Suppose you can afford to score three lights but only trace one shadow ray. How do you spend it?
 
-### Resampled Importance Sampling
+## Choose a candidate
 
-Recommended resources:
+**Resampled importance sampling (RIS)** draws candidates from a proposal distribution and then makes a second random choice among them. A cheap score can favor bright lights facing the surface, while a shadow ray for the selected light checks whether anything blocks it.
 
-- [Importance Resampling for Global Illumination](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad), Talbot, Cline, and Egbert.
-  - Core RIS paper for rendering; reading through Section 4.3 is enough for a first ReSTIR-oriented pass.
-- [Importance Resampling for Global Illumination PDF](https://diglib.eg.org/server/api/core/bitstreams/0205c190-16aa-4f85-a26f-c7b3220683b9/content)
-  - Direct PDF link for study notes.
+Keep three quantities separate. In the simplest case, all candidates come from one proposal.
 
-Resampled Importance Sampling, or RIS, starts with a small set of candidate
-samples, assigns each candidate a weight, and randomly selects one candidate
-according to those weights.
+| Symbol | Meaning | Example |
+| --- | --- | --- |
+| $p(x)$ | Probability mass or density used to draw the candidate | Pick one of ten lights uniformly |
+| $\hat p(x)$ | Nonnegative target score | Estimated brightness here before tracing a shadow ray |
+| $w(x)=\hat p(x)/p(x)$ | Weight used to select among candidates | A rarely proposed light gets credit for being hard to find |
 
-Why it matters for ReSTIR: ReSTIR repeatedly performs this selection step, but
-with candidates gathered from lights, neighboring pixels, and previous frames.
+The final estimate also needs the actual contribution and a normalization factor. Returning the winner's brightness alone would favor whichever lights tend to win.
 
-### Weighted Reservoir Sampling
+## Keep one sample as the stream arrives
 
-Recommended resources:
+**Weighted reservoir sampling (WRS)** implements that second choice without keeping the whole list. Add each weight to the sum, then replace the current sample with probability equal to the new weight divided by the updated sum.
 
-- [Weighted Reservoir Sampling: Randomly Sampling Streams](https://link.springer.com/chapter/10.1007/978-1-4842-7185-8_22), Chris Wyman.
-  - Practical introduction to weighted reservoirs and streaming samples.
+| Candidate | Weight | Running sum | Chance of replacing the current sample |
+| --- | ---: | ---: | ---: |
+| A | 2 | 2 | 1 |
+| B | 1 | 3 | 1/3 |
+| C | 3 | 6 | 1/2 |
 
-Weighted Reservoir Sampling, or WRS, keeps one selected sample from a stream of
-weighted candidates. It also tracks the accumulated weight needed to estimate the
-final contribution.
+B wins only if it replaces A and then survives C. Its final probability is $1/3 \times 1/2 = 1/6$. A and C finish with probabilities $2/6$ and $3/6$. With all weights zero, there is no winner.
 
-Why it matters for ReSTIR: A reservoir lets the renderer combine many candidates
-without storing all of them. This is essential for GPU-friendly real-time
-rendering.
+A GPU thread can track a sample, the running sum and a count using constant storage. A renderer also needs enough information to reconstruct or store the winner's contribution weight.
 
-### Monte Carlo Estimators
+## What changes at another pixel?
 
-A Monte Carlo estimator turns random samples into an approximate numerical
-answer. In rendering, this answer is usually radiance or pixel color.
+A light that scored well on a white wall can be useless on a mirror beside it. Geometry changes the distance and angles. Visibility can change across a single pixel. A receiver must score the proposed sample again and account for how it was selected.
 
-Why it matters for ReSTIR: ReSTIR changes how samples are selected and reused,
-but the output still needs to be a valid estimator of lighting.
+For direct lighting, a candidate might identify just a light and a point on it. In path notation, a camera path visits a sequence of vertices. Replacing the first surface vertex can change the direction to the next vertex, the sampling density and even whether the connection exists.
 
-### MIS Balance Heuristic
+When several strategies can produce the same path, the MIS balance heuristic assigns each strategy a share proportional to its sample count times its density at that path. This only makes sense when the densities refer to the same measure.
 
-The MIS balance heuristic gives each sampling strategy a weight based on how
-likely that strategy was to generate the sample. It is one common way to combine
-different estimators.
+## Read next
 
-Why it matters for ReSTIR: ReSTIR papers often reason about samples that came
-from different sources. MIS provides useful intuition for why contribution
-weights must account for sampling probabilities.
+- [Talbot, Cline and Egbert, Importance Resampling for Global Illumination](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad) ([PDF](https://diglib.eg.org/server/api/core/bitstreams/0205c190-16aa-4f85-a26f-c7b3220683b9/content)). Read through §4.3 to see where the final normalization comes from.
+- [Wyman, Weighted Reservoir Sampling](https://link.springer.com/chapter/10.1007/978-1-4842-7185-8_22). Trace the update when the largest weight arrives first.
+- [PBRT, Sampling and Reconstruction](https://pbr-book.org/4ed/Sampling_and_Reconstruction). Review how sample placement affects visible noise.
 
-### Path-Space Notation
-
-Path-space notation describes a light transport path as a sequence of vertices:
-camera point, surface interactions, light interactions, and connecting edges.
-
-Why it matters for ReSTIR: Direct lighting can often be described with a simple
-light sample. ReSTIR PT and GRIS need more general language for reusing entire
-paths or transformed paths.
-
-### Visibility And Geometry Terms
-
-Visibility checks whether two points can see each other without occlusion. The
-geometry term accounts for distance, angles, and measure conversion between
-surfaces and directions.
-
-Why it matters for ReSTIR: A reused sample may be valuable for one pixel but
-invalid or weak for another. Visibility and geometry terms are part of deciding
-whether reuse is useful.
-
-### GPU-Friendly Path Tracing
-
-GPU-friendly path tracing favors compact state, predictable memory access,
-parallel work, and limited branching. Algorithms must fit within real-time frame
-budgets.
-
-Why it matters for ReSTIR: Reservoirs are attractive because they are compact.
-They provide a practical way to increase effective sample count while keeping
-memory and ray budgets manageable.
-
-## Study Checkpoints
-
-Before reading ReSTIR DI, try to explain:
-
-- how RIS selects one sample from several weighted candidates,
-- what information a reservoir stores,
-- why a stream of candidates is useful on the GPU,
-- why candidate weights depend on both contribution and sampling probability,
-- why reusing samples can reduce noise but can also introduce bias or artifacts.
-
-Before reading GRIS or ReSTIR PT, also review:
-
-- how different sampling domains can describe related light paths,
-- why a reused path may need a shift mapping,
-- why unknown or hard-to-evaluate PDFs make reuse more subtle.
-
-## Starter Resources
-
-- [Importance Resampling for Global Illumination](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad), Talbot, Cline, and Egbert.
-  - Best source for RIS in rendering; read Sections 1-4.3 first.
-- [Weighted Reservoir Sampling: Randomly Sampling Streams](https://link.springer.com/chapter/10.1007/978-1-4842-7185-8_22), Chris Wyman.
-  - Best first resource for the reservoir data structure used by ReSTIR.
-- [A Gentle Introduction to ReSTIR: Path Reuse in Real-time](https://intro-to-restir.cwyman.org/)
-  - Best first ReSTIR-specific course after learning path tracing basics.
-- [Spatiotemporal Reservoir Resampling for Real-Time Ray Tracing with Dynamic Direct Lighting](https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct)
-  - The original ReSTIR DI paper.
-- [Generalized Resampled Importance Sampling: Foundations of ReSTIR](https://research.nvidia.com/labs/rtr/publication/lin2022generalized/)
-  - The main theory bridge for GRIS and ReSTIR PT.
-- [Physically Based Rendering: Sampling and Reconstruction](https://pbr-book.org/4ed/Sampling_and_Reconstruction)
-  - General reference for sampling concepts used throughout rendering.
-
-## Add Your Notes
-
-Use this section to collect paper notes, short derivations, diagrams, and links.
-Keep entries brief enough that the page remains a guide rather than a textbook.
-
-Suggested format:
-
-```md
-- [Resource title](link)
-  - Topic:
-  - Why it helped:
-  - ReSTIR connection:
-```
+**Try it.** Reverse the three candidates. Which replacement probabilities change? Which final probabilities stay the same? Then [follow a reservoir through ReSTIR DI](restir-di.md).
