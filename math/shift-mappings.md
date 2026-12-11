@@ -11,8 +11,8 @@ GRIS requires a bijection between the valid subset of a donor domain and its ima
 Let $R_i$ be the receiver region that source $i$ can reach via its shift. Its contribution share $c_i(y)$ is zero outside $R_i$. If the shares sum to one wherever the receiver integrand $f(y)$ contributes, then
 
 $$
-\sum_i \int_{R_i} c_i(y)f(y)\,dy
-= \int_{\Omega_B} f(y)\,dy.
+\sum_i \int_{R_i} c_i(y)f(y)\ dy
+= \int_{\Omega_B} f(y)\ dy.
 $$
 
 For resampling, a source assigned a nonzero contribution must have a chance to be selected. A fresh canonical sample at B with full support for the target can cover holes left by the shifts. See [GRIS, §5.5](https://graphics.cs.utah.edu/research/projects/gris/sig22_GRIS.pdf#page=9).

@@ -9,7 +9,7 @@ Suppose you store only the winning lamp and a weight. Two runs can store lamp B 
 Let $X$ be the selected sample. A random weight $W$ is an unbiased contribution weight (UCW) for $X$ if, for every integrable test function $g$,
 
 $$
-\mathbb E[g(X)W]=\int_{\operatorname{supp}(X)}g(x)\,dx.
+\mathbb E[g(X)W]=\int_{\mathrm{supp}(X)}g(x)\ dx.
 $$
 
 The support is the region the sampler covers. The integral uses the same measure as the sampling problem. For discrete lights it is a sum. An ordinary draw with known density $p$ has $W=1/p(X)$. A reservoir can compute a valid weight without evaluating the winner's marginal density.

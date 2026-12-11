@@ -19,7 +19,7 @@ $$
 b_i(X_{ij})\frac{f(X_{ij})}{p_i(X_{ij})}.
 $$
 
-The average for proposal $i$ has expectation $\int b_i(x)f(x)\,dx$ because $p_i$ cancels and its share is zero where it cannot sample. The shares sum to one wherever $f(x)\ne 0$, so the combined expectation is $I$.
+The average for proposal $i$ has expectation $\int b_i(x)f(x)\ dx$ because $p_i$ cancels and its share is zero where it cannot sample. The shares sum to one wherever $f(x)\ne 0$, so the combined expectation is $I$.
 
 ## Two lamps
 

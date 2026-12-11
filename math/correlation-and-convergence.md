@@ -9,14 +9,14 @@ A bright path survives a hundred frames. Does averaging those frames cut the var
 Take $N$ estimates $Z_i$ of the same fixed scalar quantity $I$, each with mean $I$ and finite variance $\sigma^2$. Their average $\bar Z$ still has mean $I$, even when the estimates depend on each other. Expanding the square of the centered sum gives
 
 $$
-\operatorname{Var}(\bar Z)=
-\frac{N\sigma^2+2\sum_{i<j}\operatorname{Cov}(Z_i,Z_j)}{N^2}.
+\mathrm{Var}(\bar Z)=
+\frac{N\sigma^2+2\sum_{i<j}\mathrm{Cov}(Z_i,Z_j)}{N^2}.
 $$
 
 For an illustration, give every distinct pair the same correlation $\rho$. There are $N(N-1)/2$ such pairs, so
 
 $$
-\operatorname{Var}(\bar Z)=\sigma^2\frac{1+(N-1)\rho}{N}.
+\mathrm{Var}(\bar Z)=\sigma^2\frac{1+(N-1)\rho}{N}.
 $$
 
 | Relationship between 100 estimates | Variance of the mean relative to one estimate |

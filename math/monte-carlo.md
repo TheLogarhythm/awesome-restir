@@ -6,7 +6,7 @@ A surface may receive light from thousands of emitters. Testing every light for 
 
 ## Estimate the total
 
-Let $I=\int f(x)\,dx$, where $f(x)$ is the contribution at $x$. For a discrete set of lights, replace the integral with a sum. Draw $N$ independent samples $X_1,\ldots,X_N$ from a proposal $p$. Here $p(x)$ is a density for a continuous domain or a probability mass for a discrete domain. Assume $f$ is integrable and $p(x)>0$ wherever $f(x)\ne 0$.
+Let $I=\int f(x)\ dx$, where $f(x)$ is the contribution at $x$. For a discrete set of lights, replace the integral with a sum. Draw $N$ independent samples $X_1,\ldots,X_N$ from a proposal $p$. Here $p(x)$ is a density for a continuous domain or a probability mass for a discrete domain. Assume $f$ is integrable and $p(x)>0$ wherever $f(x)\ne 0$.
 
 $$
 \widehat I=\frac{1}{N}\sum_{i=1}^N\frac{f(X_i)}{p(X_i)}
@@ -16,7 +16,7 @@ In expectation, the density of the draw cancels the denominator. The integral be
 
 $$
 \mathbb E\left[\frac{f(X_i)}{p(X_i)}\right]
-= \int \frac{f(x)}{p(x)}p(x)\,dx = I
+= \int \frac{f(x)}{p(x)}p(x)\ dx = I
 $$
 
 Averaging preserves that expectation, so $\widehat I$ is unbiased. With independent draws and finite variance, the variance of the average is the single-draw variance divided by $N$. Quadrupling the sample count halves the standard deviation.

@@ -11,11 +11,11 @@ The [Monte Carlo estimator](monte-carlo.md) still averages $f(X_i)/p(X_i)$ over 
 For one draw $X$ from $p$, the variance comes from the second moment minus the squared mean. Assuming the second moment is finite, multiply the squared contribution by the sampling density to get
 
 $$
-\operatorname{Var}\left[\frac{f(X)}{p(X)}\right]
-= \int_{\{p>0\}}\frac{f(x)^2}{p(x)}\,dx - I^2
+\mathrm{Var}\left[\frac{f(X)}{p(X)}\right]
+= \int_{p(x)>0}\frac{f(x)^2}{p(x)}\ dx - I^2
 $$
 
-A large contribution with a tiny sampling probability can drive up this variance. If $f$ is nonnegative and $I>0$, the ideal proposal is $p(x)=f(x)/I$. This is normalized because $\int f(x)\,dx=I$. Every draw then gives $f(X)/p(X)=I$, so the variance is zero. In rendering, a proposal often approximates the contribution using light power or geometry because computing the contribution can require tracing a shadow ray.
+A large contribution with a tiny sampling probability can drive up this variance. If $f$ is nonnegative and $I>0$, the ideal proposal is $p(x)=f(x)/I$. This is normalized because $\int f(x)\ dx=I$. Every draw then gives $f(X)/p(X)=I$, so the variance is zero. In rendering, a proposal often approximates the contribution using light power or geometry because computing the contribution can require tracing a shadow ray.
 
 ## Two lamps
 

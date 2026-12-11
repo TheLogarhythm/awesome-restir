@@ -11,7 +11,7 @@ Generalized Resampled Importance Sampling (GRIS) lets the renderer work with a *
 Definition 4.1 calls $W$ an unbiased contribution weight (UCW) for $X$ when, for every integrable test function $g$ on the sample's support,
 
 $$
-\mathbb E[g(X)W] = \int_{\operatorname{supp}(X)} g(x)\,dx.
+\mathbb E[g(X)W] = \int_{\mathrm{supp}(X)} g(x)\ dx.
 $$
 
 For an ordinary draw with known density $p$, take $W=1/p(X)$. After resampling, two runs can return the same light with different weights because they saw different competitors. The identity concerns the average over those runs. The weight need not be determined by the winner alone.
