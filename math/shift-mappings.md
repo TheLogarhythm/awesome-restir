@@ -2,7 +2,7 @@
 
 [Math guide](README.md) · [Previous: Unbiased contribution weights](unbiased-contribution-weights.md)
 
-Two pixels can have different sampling domains. In the [ReSTIR GI wall scene](../notes/restir-gi.md), floor point A samples the direction to wall point C. To reuse the sample at floor point B, keep C and the path beyond it, and replace the direction from A with the direction from B. The shift $y=T(x)$ turns donor sample $x$ into a receiver sample $y$. On a patch visible from both points, the reverse shift traces the new direction to recover C and reconnects A. See [Ouyang et al., Figures 6–7 and Algorithm 4](https://research.nvidia.com/publication/2021-06_restir-gi-path-resampling-real-time-path-tracing).
+Two pixels can have different sampling domains. In the [ReSTIR GI wall scene](../notes/restir-gi.md), floor point A samples the direction to wall point C. At floor point B, connect to the same C. Basic ReSTIR GI reuses the outgoing radiance estimate stored at C. The shift $y=T(x)$ turns donor sample $x$ into a receiver sample $y$. On a patch visible from both points, the reverse shift traces the new direction to recover C and reconnects A. See [Ouyang et al., Figures 6–7 and Algorithm 4](https://research.nvidia.com/publication/2021-06_restir-gi-path-resampling-real-time-path-tracing).
 
 ## Valid shifts and coverage
 

@@ -1,6 +1,6 @@
 # Papers and resources
 
-[Learning guide](../README.md) · [Interactive map](https://thelogarhythm.github.io/restir-lab/) · [Collection and evidence](https://github.com/TheLogarhythm/restir-lab/tree/main/docs/literature/restir-map)
+[Learning guide](../README.md) · [Research directions](../directions/README.md) · [Interactive map](https://thelogarhythm.github.io/restir-lab/) · [Collection and evidence](https://github.com/TheLogarhythm/restir-lab/tree/main/docs/literature/restir-map)
 
 These 44 entries match the [Explorer collection](https://github.com/TheLogarhythm/restir-lab/blob/main/docs/literature/restir-map/papers.json) through **30 October 2026**. Each appears once under its first research tag. A paper can have several tags in the map. Select a title for the source or **Map** for figures, connections and further links.
 
@@ -12,6 +12,8 @@ These 44 entries match the [Explorer collection](https://github.com/TheLogarhyth
 
 ## Foundations
 
+[Reading route](../directions/foundations.md)
+
 | Year | Work | Author and venue | Role | Explorer |
 | --- | --- | --- | --- | --- |
 | 2005 | [Importance Resampling for Global Illumination](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad) | Talbot et al., EGSR | Mainline | [Map](https://thelogarhythm.github.io/restir-lab/#paper=ris2005) |
@@ -22,6 +24,8 @@ These 44 entries match the [Explorer collection](https://github.com/TheLogarhyth
 | 2023 | [Conditional Resampled Importance Sampling and ReSTIR](https://research.nvidia.com/labs/rtr/publication/kettunen2023conditional/) | Kettunen et al., SIGGRAPH Asia Conference | Mainline | [Map](https://thelogarhythm.github.io/restir-lab/#paper=conditional2023) |
 
 ## Reuse quality
+
+[Reading route](../directions/reuse-quality.md)
 
 | Year | Work | Author and venue | Role | Explorer |
 | --- | --- | --- | --- | --- |
@@ -42,6 +46,8 @@ These 44 entries match the [Explorer collection](https://github.com/TheLogarhyth
 
 ## Cameras and motion
 
+[Reading route](../directions/cameras-and-motion.md)
+
 | Year | Work | Author and venue | Role | Explorer |
 | --- | --- | --- | --- | --- |
 | 2024 | [Area ReSTIR: Resampling for Real-Time Defocus and Antialiasing](https://research.nvidia.com/labs/rtr/publication/zhang2024area/) | Zhang et al., TOG / SIGGRAPH | Branch | [Map](https://thelogarhythm.github.io/restir-lab/#paper=area2024) |
@@ -51,6 +57,8 @@ These 44 entries match the [Explorer collection](https://github.com/TheLogarhyth
 | 2026 | [Multi-Layer Reservoir Splatting for Temporal Reuse under Disocclusion](https://research.nvidia.com/labs/rtr/publication/hong2026multilayer/) | Hong et al., SIGGRAPH Conference | Branch | [Map](https://thelogarhythm.github.io/restir-lab/#paper=multilayer2026) |
 
 ## Light transport
+
+[Reading route](../directions/light-transport.md)
 
 | Year | Work | Author and venue | Role | Explorer |
 | --- | --- | --- | --- | --- |
@@ -68,6 +76,8 @@ These 44 entries match the [Explorer collection](https://github.com/TheLogarhyth
 
 ## Estimator extensions
 
+[Reading route](../directions/estimator-extensions.md)
+
 | Year | Work | Author and venue | Role | Explorer |
 | --- | --- | --- | --- | --- |
 | 2023 | [Amortizing Samples in Physics-Based Inverse Rendering using ReSTIR](https://research.nvidia.com/labs/rtr/publication/wang2023amortizing/) | Wang et al., TOG / SIGGRAPH Asia | Branch | [Map](https://thelogarhythm.github.io/restir-lab/#paper=inverse2023) |
@@ -78,6 +88,8 @@ These 44 entries match the [Explorer collection](https://github.com/TheLogarhyth
 | 2026 | [ToF ReSTIR: Time-of-Flight Rendering with Spatio-temporal Reservoir Resampling](https://juhyeonkim95.github.io/project-pages/tof_restir/) | Kim et al., TOG / SIGGRAPH | Branch | [Map](https://thelogarhythm.github.io/restir-lab/#paper=tof2026) |
 
 ## Learning and implementation
+
+[Reading route](../directions/learning-and-implementation.md)
 
 | Year | Work | Author and venue | Role | Explorer |
 | --- | --- | --- | --- | --- |

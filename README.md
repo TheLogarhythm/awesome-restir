@@ -1,24 +1,24 @@
 # Awesome ReSTIR
 
-A street scene has thousands of lights. A pixel on a wet road might reflect just a few of them. If a nearby pixel found a useful light, can we try it here without tracing another long list of shadow rays?
+A reading guide to **Reservoir-based Spatiotemporal Importance Resampling (ReSTIR)**, with paper walkthroughs, worked examples and links to implementations.
 
-**Reservoir-based Spatiotemporal Importance Resampling (ReSTIR)** lets pixels share samples with their neighbors and with earlier frames. A reservoir keeps a selected sample and the information needed to weight it. Much of the research below asks when that sample still works at a new pixel.
+A renderer might have thousands of lights to choose from and time for only a few shadow rays per pixel. ReSTIR lets a pixel try a light sample that worked for a neighbor or in an earlier frame. A reservoir stores the selected sample and the information needed to weight it.
 
-[Start with the basics](notes/before-restir.md) · [Math guide](math/README.md) · [Paper index](resources/papers.md) · [ReSTIR Explorer](https://thelogarhythm.github.io/restir-lab/) · [ReSTIR Lab](https://github.com/TheLogarhythm/restir-lab)
+[Start with the basics](notes/before-restir.md) · [Math guide](math/README.md) · [Research directions](directions/README.md) · [Paper index](resources/papers.md) · [ReSTIR Explorer](https://thelogarhythm.github.io/restir-lab/) · [ReSTIR Lab](https://github.com/TheLogarhythm/restir-lab)
 
 ## Start here
 
-1. **New to rendering?** Review [light transport and Monte Carlo sampling](notes/before-restir.md). Try explaining why sampling a tiny light directly helps.
-2. **Already tracing paths?** Work through [resampling and reservoirs](notes/foundations.md), then watch [A Gentle Introduction to ReSTIR](https://intro-to-restir.cwyman.org/) (SIGGRAPH 2023).
-3. **Reading your first paper?** Follow [one pixel through ReSTIR DI](notes/restir-di.md). Open the DI pipeline in the map and track what survives each pass.
+New to rendering? Start with [light transport and Monte Carlo sampling](notes/before-restir.md). If you already know how a path tracer samples lights, go straight to [resampling and reservoirs](notes/foundations.md).
+
+Next, use the [SIGGRAPH 2023 course](https://intro-to-restir.cwyman.org/) alongside the [ReSTIR DI walkthrough](notes/restir-di.md). Follow one light sample through the diagram in Explorer and see how its weight changes.
 
 ## Interactive research map
 
-[![ReSTIR Explorer with direct illumination selected. Arrows connect RIS to DI and its later extensions.](assets/explorer.png)](https://thelogarhythm.github.io/restir-lab/#paper=restir_di2020)
+[![Open ReSTIR Explorer with ReSTIR DI selected](assets/explorer.png)](https://thelogarhythm.github.io/restir-lab/#paper=restir_di2020)
 
-[Open ReSTIR Explorer](https://thelogarhythm.github.io/restir-lab/). Select a paper, then **Connections** to see the source passage behind a link. Arrows run from earlier to later work. **Method lineage** means the later work adopts or extends a method. A **citation** alone establishes only that the later work references it.
+[Open ReSTIR Explorer](https://thelogarhythm.github.io/restir-lab/). Select a paper, open **Connections** and expand a relationship to see its evidence. Arrows run from earlier to later work. **Method lineage** means the later work adopts or extends a method. A **citation** alone establishes only that the later work references it.
 
-Try [Compatibility-Guided Neighbor Selection (CGNS)](https://thelogarhythm.github.io/restir-lab/#paper=cgns2026). Switch from **Method lineage** to **All connections**. Why does Stochastic MIS appear as an earlier work only in the second view?
+Try [Compatibility-Guided Neighbor Selection (CGNS)](https://thelogarhythm.github.io/restir-lab/#paper=cgns2026). Switch from **Method lineage** to **All connections**. Stochastic MIS appears in the second view because CGNS cites it. The map records no direct method inheritance for that pair.
 
 ## Core papers
 
@@ -26,10 +26,10 @@ Read GI before GRIS if you want a concrete example of moving a sample between pi
 
 | Read | Question to take to the paper | Explorer |
 | --- | --- | --- |
-| [RIS](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad) · Talbot et al., 2005 | How can we choose one candidate and still estimate an integral? | [RIS](https://thelogarhythm.github.io/restir-lab/#paper=ris2005) |
-| [ReSTIR DI](https://research.nvidia.com/labs/rtr/publication/bitterli2020spatiotemporal/) · Bitterli et al., 2020 | When is a neighbor's light worth testing here? | [DI](https://thelogarhythm.github.io/restir-lab/#paper=restir_di2020) |
-| [ReSTIR GI](https://research.nvidia.com/publication/2021-06_restir-gi-path-resampling-real-time-path-tracing) · Ouyang et al., 2021 | What changes when we reconnect to a surface instead of a light? | [GI](https://thelogarhythm.github.io/restir-lab/#paper=restir_gi2021) |
-| [GRIS and ReSTIR PT](https://research.nvidia.com/labs/rtr/publication/lin2022generalized/) · Lin et al., 2022 | How do we weight a path when we cannot evaluate its sampling density? | [GRIS](https://thelogarhythm.github.io/restir-lab/#paper=gris2022) |
+| [Resampled importance sampling (RIS)](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad) · Talbot et al., 2005 | How can we choose one candidate and still estimate an integral? | [RIS](https://thelogarhythm.github.io/restir-lab/#paper=ris2005) |
+| [Direct illumination (DI)](https://research.nvidia.com/labs/rtr/publication/bitterli2020spatiotemporal/) · Bitterli et al., 2020 | When is a neighbor's light worth testing here? | [DI](https://thelogarhythm.github.io/restir-lab/#paper=restir_di2020) |
+| [Global illumination (GI)](https://research.nvidia.com/publication/2021-06_restir-gi-path-resampling-real-time-path-tracing) · Ouyang et al., 2021 | What changes when we reconnect to a surface instead of a light? | [GI](https://thelogarhythm.github.io/restir-lab/#paper=restir_gi2021) |
+| [Generalized RIS (GRIS) and ReSTIR path tracing (PT)](https://research.nvidia.com/labs/rtr/publication/lin2022generalized/) · Lin et al., 2022 | How do we weight a path when we cannot evaluate its sampling density? | [GRIS](https://thelogarhythm.github.io/restir-lab/#paper=gris2022) |
 | [Conditional RIS](https://research.nvidia.com/labs/rtr/publication/kettunen2023conditional/) · Kettunen et al., 2023 | Which part of a path can stay fixed while the rest is resampled? | [Conditional RIS](https://thelogarhythm.github.io/restir-lab/#paper=conditional2023) |
 
 **Reading guides** · [DI](notes/restir-di.md) → [GI](notes/restir-gi.md) → [GRIS](notes/gris.md) → [ReSTIR PT](notes/restir-pt.md) → [Conditional RIS](notes/conditional-ris.md)
@@ -38,20 +38,16 @@ Read GI before GRIS if you want a concrete example of moving a sample between pi
 
 ## Mathematical foundations
 
-Start with [two lamps and a worked example](math/README.md). Jump to [RIS normalization](math/ris.md) if a winner seems too bright, [reservoir merging](math/reservoir-combination.md) if counts are confusing, or [the wall example](math/jacobians.md) if you are unsure which way the Jacobian goes.
+[The math guide](math/README.md) follows two lamps from a first Monte Carlo estimate to a reservoir merge. Jump to [RIS normalization](math/ris.md) if a winner seems too bright, [reservoir merging](math/reservoir-combination.md) if counts are confusing, or [the wall example](math/jacobians.md) if you are unsure which way the Jacobian goes.
 
 ## Research directions
 
-| If you're asking… | Browse | Start with |
-| --- | --- | --- |
-| Why do the weights work? | [Foundations](resources/papers.md#foundations) | [ReSTIR DI](https://thelogarhythm.github.io/restir-lab/#paper=restir_di2020) |
-| What makes a good neighbor? | [Reuse quality](resources/papers.md#reuse-quality) | [Production ReSTIR](https://thelogarhythm.github.io/restir-lab/#paper=production2021) |
-| What happens when the camera moves or the lens opens? | [Cameras and motion](resources/papers.md#cameras-and-motion) | [Area ReSTIR](https://thelogarhythm.github.io/restir-lab/#paper=area2024) |
-| Can I reuse indirect paths or sample fog? | [Light transport](resources/papers.md#light-transport) | [ReSTIR GI](https://thelogarhythm.github.io/restir-lab/#paper=restir_gi2021) |
-| What if I need a derivative? | [Estimator extensions](resources/papers.md#estimator-extensions) | [Inverse rendering](https://thelogarhythm.github.io/restir-lab/#paper=inverse2023) |
-| Where can I see this running? | [Learning and implementation](resources/papers.md#learning-and-implementation) | [SIGGRAPH course](https://thelogarhythm.github.io/restir-lab/#paper=course2023) |
+[Choose a route by the problem you see in a render](directions/README.md), or browse a topic directly.
 
-The [paper index](resources/papers.md) labels each entry as **Mainline**, **Branch**, **Optimization** or **Resource**. Start with the mainline for the theory, then pick a problem you care about.
+- [Foundations](directions/foundations.md) · [Reuse quality](directions/reuse-quality.md) · [Cameras and motion](directions/cameras-and-motion.md)
+- [Light transport](directions/light-transport.md) · [Estimator extensions](directions/estimator-extensions.md) · [Learning and implementation](directions/learning-and-implementation.md)
+
+The [paper index](resources/papers.md) groups 44 works by research area and labels each as **Mainline**, **Branch**, **Optimization** or **Resource**.
 
 ## Code and experiments
 

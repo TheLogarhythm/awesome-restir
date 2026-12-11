@@ -8,7 +8,7 @@ Imagine two camera paths that reach nearby points on a wall. One finds a continu
 
 1. **Choose a supporting prefix (lines 2–5).** Trace a short camera subpath and use GRIS to choose between it and a shifted prefix from the previous frame. The chosen prefix determines the domain in which this pixel samples its suffix.
 2. **Update the suffix (lines 6–9).** Trace a new suffix. Use conditional RIS to resample between it and a shifted historical suffix, then reuse spatial neighbors' suffixes. A borrowed suffix leaves its donor prefix behind in the assembled path. The algorithm still needs the donor prefix to compute the shift and multiple importance sampling (MIS) weights, so the reservoir stores both parts.
-3. **Gather for the receiver (lines 10–16).** Trace fresh integration prefixes and look for supporting prefixes with nearby endpoints. Shift the borrowed suffixes to continue from each integration prefix. Combine their contributions using MIS, then average across prefixes. A canonical suffix traced from the receiver covers continuations the borrowed suffixes can miss. In §7, Russian roulette keeps a canonical suffix for just one of $N$ integration prefixes. Scaling that term by $N$ before averaging preserves its expected contribution.
+3. **Gather for the receiver (lines 10–16).** Trace fresh integration prefixes and look for supporting prefixes with nearby endpoints. Shift the borrowed suffixes to continue from each integration prefix. Combine their contributions using MIS, then average across prefixes. A canonical suffix traced from the receiver covers continuations the borrowed suffixes can miss. In §7 the renderer includes the canonical proposal in the MIS weights for **all** $N$ integration prefixes. Russian roulette saves work by tracing its actual contribution for just one of them, scaled by $N$ before averaging.
 
 ## Why keep the discarded prefix?
 
@@ -21,3 +21,5 @@ Theorem 4.1 gives a sufficient rule for multiplying weights. Once the integratio
 Figure 1 shows less spatial and temporal blotching on Tower Bridge. Figure 6 shows how that can help denoising even when the raw image has more error at similar render time. The prototype pays for extra prefix rays and larger reservoirs. Delaying reuse reduces correlation, and the final gather uses more prefix samples to reduce the resulting variance.
 
 **Check your understanding.** Suppose every borrowed suffix misses an opening visible from the receiver. Which candidate can sample through it? If a borrowed suffix does pass through, what donor information is still needed to weight that candidate, and whose prefix supplies throughput to the shaded path?
+
+[Continue to reuse quality](../directions/reuse-quality.md) · [Browse research directions](../directions/README.md)

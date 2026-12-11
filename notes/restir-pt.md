@@ -18,7 +18,7 @@ See [shift mappings](../math/shift-mappings.md) for the role of the inverse. In 
 
 ## Where the renderer spends time
 
-- **Generate.** Trace a fresh candidate at each pixel. A reservoir stores the winning path in a form that supports the chosen shift. The prototype in §8.2 keeps a replay seed and reconnection data along with the weights.
+- **Generate.** The real-time prototype traces one path tree per pixel, then resamples one path from that tree (§8.3). A reservoir stores the winning path in a form that supports the chosen shift. The prototype in §8.2 keeps a replay seed and reconnection data along with the weights.
 - **Reuse.** Try reprojected history, then spatial neighbors (§6.3). Shift each proposed path to the receiver. Check validity, evaluate its new contribution and account for the Jacobian. Computing multiple importance sampling (MIS) weights can also require evaluating shifts in the other direction.
 - **Estimate.** Multiply the selected path contribution by its contribution weight. The paper calls $M$ a confidence weight (§6). Capping it limits the influence of earlier frames. Even an uncapped count can include repeated descendants of the same path.
 
