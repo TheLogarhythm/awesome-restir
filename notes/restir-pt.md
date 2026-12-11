@@ -14,7 +14,7 @@ Suppose you see a sunlit wall reflected in polished metal. Your neighbor found a
 | Random replay | Reuse random numbers to sample scattering at the new vertices. | A small change can send the ray to a different object. More bounces cost more rays. |
 | Hybrid | Replay where reconnection is a poor fit, then reconnect when the path meets the chosen conditions. | Forward and reverse choices must agree on a valid mapping. Some proposals fail. |
 
-In Figure 5, replay carries the offset path through the early bounces. The new third vertex connects to the original fourth vertex. The two consecutive rough vertices make that connection more forgiving. Trace the alternative early connection in the caption to see why roughness matters.
+See [shift mappings](../math/shift-mappings.md) for the role of the inverse. In Figure 5, replay carries the offset path through the early bounces. The new third vertex connects to the original fourth vertex. The two consecutive rough vertices make that connection more forgiving. Trace the alternative early connection in the caption to see why roughness matters.
 
 ## Where the renderer spends time
 

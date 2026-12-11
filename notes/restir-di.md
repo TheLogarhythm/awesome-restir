@@ -14,7 +14,7 @@ Open **View ReSTIR DI pipeline** in [Explorer](https://thelogarhythm.github.io/r
 2. **Resample locally.** Give each candidate a nonnegative target score $\hat p$ at the current surface. A common score uses the luminance of an estimate of unoccluded direct lighting. For candidates from one proposal $p$, the selection weight is $\hat p/p$. The reservoir keeps one light sample, the weight sum and the candidate count.
 3. **Check the local winner.** In Algorithm 5, the renderer tests visibility before reuse. If the lamp is blocked, it sets the reservoir's contribution weight to zero. That choice matters at the edge of the railing.
 4. **Try history.** Reproject the current surface into the previous frame. If the history is compatible, evaluate its selected sample at the current surface. A camera pan can reveal new pavement with no usable history.
-5. **Try neighbors.** A nearby reservoir represents a set of candidates. In Algorithm 4, its merge weight is the receiver's target score times the source's contribution weight $W$ and candidate count $M$. Similar normals and depths do not guarantee similar lighting.
+5. **Try neighbors.** A nearby reservoir represents a set of candidates. In Algorithm 4, its [merge weight](../math/reservoir-combination.md) is the receiver's target score times the source's contribution weight $W$ and candidate count $M$. Similar normals and depths do not guarantee similar lighting.
 6. **Shade.** Evaluate the selected light's contribution at the receiver and apply the final contribution weight. The shadow test can turn an otherwise promising sample into a zero contribution.
 
 ## Why a shadow edge is difficult

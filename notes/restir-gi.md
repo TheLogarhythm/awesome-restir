@@ -27,7 +27,7 @@ Figure 10 includes a low-sample exception. The implementation can also draw from
 
 ## Two ways reconnection can go wrong
 
-**A change of measure.** A patch of wall subtends a larger solid angle as you approach it head-on. The same patch therefore occupies different fractions of the two pixels' directional sampling domains. The Jacobian in Equation 11 measures how solid angle changes. Divide the donor's directional density by the absolute Jacobian determinant to express it at the receiver. Figure 7 shows the bright band near the wall when the correction is missing.
+**A change of measure.** A patch of wall subtends a larger solid angle as you approach it head-on. The same patch therefore occupies different fractions of the two pixels' directional sampling domains. The [Jacobian in Equation 11](../math/jacobians.md) measures how solid angle changes. Divide the donor's directional density by the absolute Jacobian determinant to express it at the receiver. Figure 7 shows the bright band near the wall when the correction is missing.
 
 **A change of radiance.** The basic method uses the radiance estimated toward A when shading B. That approximation fits a diffuse wall. A polished wall might reflect the sun toward A and show a dark ceiling to B. The diffuse assumption concerns C. The visible floor at A or B can still be glossy.
 

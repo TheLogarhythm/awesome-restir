@@ -4,7 +4,7 @@ A street scene has thousands of lights. A pixel on a wet road might reflect just
 
 **Reservoir-based Spatiotemporal Importance Resampling (ReSTIR)** lets pixels share samples with their neighbors and with earlier frames. A reservoir keeps a selected sample and the information needed to weight it. Much of the research below asks when that sample still works at a new pixel.
 
-[Start with the basics](notes/before-restir.md) · [Paper index](resources/papers.md) · [ReSTIR Explorer](https://thelogarhythm.github.io/restir-lab/) · [ReSTIR Lab](https://github.com/TheLogarhythm/restir-lab)
+[Start with the basics](notes/before-restir.md) · [Math guide](math/README.md) · [Paper index](resources/papers.md) · [ReSTIR Explorer](https://thelogarhythm.github.io/restir-lab/) · [ReSTIR Lab](https://github.com/TheLogarhythm/restir-lab)
 
 ## Start here
 
@@ -35,6 +35,10 @@ Read GI before GRIS if you want a concrete example of moving a sample between pi
 **Reading guides** · [DI](notes/restir-di.md) → [GI](notes/restir-gi.md) → [GRIS](notes/gris.md) → [ReSTIR PT](notes/restir-pt.md) → [Conditional RIS](notes/conditional-ris.md)
 
 [Compare DI, GI and PT in one room](comparisons/di-vs-gi-vs-pt.md) to see which parts of a path each method can reuse.
+
+## Mathematical foundations
+
+Start with [two lamps and a worked example](math/README.md). Jump to [RIS normalization](math/ris.md) if a winner seems too bright, [reservoir merging](math/reservoir-combination.md) if counts are confusing, or [the wall example](math/jacobians.md) if you are unsure which way the Jacobian goes.
 
 ## Research directions
 

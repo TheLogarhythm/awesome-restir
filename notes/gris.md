@@ -32,4 +32,6 @@ Imagine copying one unbiased path estimate into a hundred identical pixels. Each
 
 **Reading check.** A neighbor's shift misses paths through a window. How could a fresh local sample cover them? What would have to change to reuse those paths from the neighbor itself?
 
+[Work through a UCW example](../math/unbiased-contribution-weights.md) · [Correlation and convergence](../math/correlation-and-convergence.md)
+
 [Next: ReSTIR PT](restir-pt.md) · [Compare DI, GI and PT](../comparisons/di-vs-gi-vs-pt.md)

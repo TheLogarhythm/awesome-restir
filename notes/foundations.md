@@ -40,6 +40,8 @@ For direct lighting, a candidate might identify just a light and a point on it. 
 
 When several strategies can produce the same path, the MIS balance heuristic assigns each strategy a share proportional to its sample count times its density at that path. This only makes sense when the densities refer to the same measure.
 
+Work through [the RIS estimator](../math/ris.md) and [the streaming proof](../math/weighted-reservoir-sampling.md) to connect the selection rule to the final pixel value.
+
 ## Read next
 
 - [Talbot, Cline and Egbert, Importance Resampling for Global Illumination](https://diglib.eg.org/items/7b8d7c38-ee96-4415-acdd-3dd164fa8fad) ([PDF](https://diglib.eg.org/server/api/core/bitstreams/0205c190-16aa-4f85-a26f-c7b3220683b9/content)). Read through §4.3 to see where the final normalization comes from.
