@@ -10,7 +10,7 @@ Take $N$ estimates $Z_i$ of the same fixed scalar quantity $I$, each with mean $
 
 $$
 \mathrm{Var}(\bar Z)=
-\frac{N\sigma^2+2\sum_{i<j}\mathrm{Cov}(Z_i,Z_j)}{N^2}.
+\frac{N\sigma^2+2\sum_{j>i}\mathrm{Cov}(Z_i,Z_j)}{N^2}.
 $$
 
 For an illustration, give every distinct pair the same correlation $\rho$. There are $N(N-1)/2$ such pairs, so
